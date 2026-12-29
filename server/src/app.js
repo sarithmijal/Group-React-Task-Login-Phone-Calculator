@@ -1,6 +1,7 @@
 import express from 'express';
 import { login, logout, requireAuth } from './auth.js';
 import { calcular, sumar, CalcError } from './calculator.js';
+import { ContactError, guardarContacto } from './contact.js';
 
 export function crearApp() {
   const app = express();
@@ -56,6 +57,16 @@ export function crearApp() {
       res.json({ ok: true, expresion, resultado: calcular(expresion) });
     } catch (err) {
       if (err instanceof CalcError) return res.status(400).json({ ok: false, error: err.message });
+      throw err;
+    }
+  });
+
+  // ---------- Formulario de contacto (requiere token) ----------
+  app.post('/api/contact', requireAuth, (req, res) => {
+    try {
+      res.status(201).json({ ok: true, contacto: guardarContacto(req.body) });
+    } catch (err) {
+      if (err instanceof ContactError) return res.status(400).json({ ok: false, error: err.message });
       throw err;
     }
   });
