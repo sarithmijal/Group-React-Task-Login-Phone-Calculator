@@ -8,7 +8,7 @@ const BOTONES = [
   '0', '.', '=', '+',
 ];
 
-export default function Calculator({ token, onVolver, onSesionExpirada }) {
+export default function Calculator({ token, onActividad, onVolver, onSesionExpirada }) {
   const [pantalla, setPantalla] = useState('');
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(false);
@@ -19,6 +19,11 @@ export default function Calculator({ token, onVolver, onSesionExpirada }) {
     try {
       const data = await api.calculate(token, pantalla);
       setPantalla(String(data.resultado));
+      onActividad({
+        tipo: 'Calculadora',
+        detalle: `${pantalla} = ${data.resultado}`,
+        resultado: data.resultado,
+      });
     } catch (err) {
       if (err.message.startsWith('No autorizado')) return onSesionExpirada();
       setError(err.message);
