@@ -9,6 +9,9 @@
   justify-content: center;
   align-items: center;
   background-color: #f3f4f6;
+  /* La tarjeta siempre es clara, aunque el sistema esté en modo oscuro */
+  color-scheme: light;
+  color: #1f2937;
 }
 
 .tarjeta {
@@ -17,6 +20,11 @@
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   width: 300px;
+  max-width: 100%;
+}
+
+.tarjeta.ancha {
+  width: 480px;
 }
 
 .columna {
@@ -31,7 +39,8 @@ h2 {
   color: #1f2937;
 }
 
-input {
+input,
+textarea {
   padding: 10px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
@@ -106,4 +115,156 @@ button:hover {
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+/* Dashboard */
+.indicadores,
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.indicador strong {
+  font-size: 22px;
+  color: #1f2937;
+  overflow-wrap: anywhere;
+}
+
+.accesos button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.accesos small {
+  font-size: 13px;
+}
+
+.actividad {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.actividad ul,
+.pokemon ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.actividad li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.actividad li span:last-child {
+  color: #1f2937;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.estado-api {
+  font-size: 14px;
+  text-align: center;
+  color: #4b5563;
+}
+
+.estado-api.activa {
+  color: #15803d;
+}
+
+.estado-api.caida {
+  color: #b91c1c;
+}
+
+/* Pokédex */
+.pokemon {
+  padding: 12px;
+  background-color: #f9fafb;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.pokemon img {
+  image-rendering: pixelated;
+}
+
+.pokemon h3 {
+  text-transform: capitalize;
+}
+
+.pokemon li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+
+.pokemon progress {
+  width: 100%;
+  accent-color: #2563eb;
+}
+
+.nota {
+  font-size: 13px;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Formulario */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.campo label {
+  font-size: 14px;
+}
+
+.campo textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+
+.error-campo {
+  font-size: 13px;
+  color: #b91c1c;
+}
+
+.mensaje-ok {
+  color: #166534;
+  background-color: #dcfce7;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
 }

@@ -26,6 +26,8 @@ async function request(ruta, { method = 'GET', body, token } = {}) {
 }
 
 export const api = {
+  health: () => request('/health'),
+
   login: (username, password) =>
     request('/login', { method: 'POST', body: { username, password } }),
 
@@ -36,4 +38,6 @@ export const api = {
 
   calculate: (token, expresion) =>
     request('/calculate', { method: 'POST', token, body: { expresion } }),
+
+  contact: (token, datos) => request('/contact', { method: 'POST', token, body: datos }),
 };
